@@ -2,17 +2,49 @@
 
 > Where strategy meets code.
 
-Eclipse Chess is a modern desktop chess game built from scratch in C++ using Raylib. The project combines object-oriented design with interactive gameplay, legal move validation, check and checkmate detection, special chess rules, undo/redo functionality, and text-file-based game saving and loading.
+Eclipse Chess is a modern desktop chess game built from scratch in C++ using Raylib. Inspired by the scale and imagination of *Interstellar*, the project combines object-oriented design with interactive gameplay, complete chess rule validation, game-state management, undo/redo functionality, and text-file-based saving and loading.
+
+---
+
+## Screenshots
+
+### Main Menu
+
+![Main Menu](Images/main-menu.png)
+
+### Theme Selection
+
+![Theme Selection](Images/theme-selection.png)
+
+### Player Setup
+
+![Player Setup](Images/player-setup.png)
+
+### Gameplay
+
+![Gameplay](Images/move-highlight.png)
+
+### Check
+
+![Check](Images/check.png)
+
+### Checkmate
+
+![Checkmate](Images/checkmate.png)
+
+### Pawn Promotion
+
+![Pawn Promotion](Images/pawn-promotion.png)
 
 ---
 
 ## About the Project
 
-Eclipse Chess was developed as a C++ Object-Oriented Programming project to implement the logic of a complete interactive chess game from scratch.
+Eclipse Chess was developed as a C++ Object-Oriented Programming project to implement a complete interactive chess game from scratch.
 
-The project focuses on applying fundamental and advanced OOP concepts to a larger software project. Each chess piece has its own behavior, while common functionality is managed through a shared base class.
+The project focuses on applying OOP concepts to a larger software system. Each chess piece has its own movement behavior, while common functionality is managed through a shared base class.
 
-The game also handles move validation, self-check prevention, checkmate and stalemate detection, game-state management, undo/redo operations, and persistent saving and loading through text files.
+Beyond basic piece movement, the game handles legal move validation, self-check prevention, check and checkmate detection, stalemate detection, special chess rules, game-state management, undo/redo operations, and persistent saving and loading through text files.
 
 ---
 
@@ -28,7 +60,9 @@ The game also handles move validation, self-check prevention, checkmate and stal
 - Selected piece highlighting
 - Legal move highlighting
 - Piece capturing
+- Captured piece tracking
 - Turn indicator
+- Theme selection
 
 ### Chess Rules
 
@@ -37,6 +71,7 @@ The game also handles move validation, self-check prevention, checkmate and stal
 - Stalemate detection
 - Self-check prevention
 - Castling
+- En passant
 - Pawn promotion
 
 ### Undo and Redo
@@ -48,7 +83,7 @@ The game maintains previous game states to support:
 - Restoring the board to earlier states
 - Reapplying moves after an undo operation
 
-This required careful management of the game state to ensure that the board, pieces, and turn information remain consistent.
+This required careful game-state management to ensure that the board, pieces, captured pieces, and turn information remain consistent.
 
 ### Save and Load System
 
@@ -69,11 +104,14 @@ A previously saved game can be loaded to restore the game and continue playing f
 - New game option
 - Load game option
 - Player name setup
+- Theme selection
 - Interactive chess board
 - Selected square highlighting
 - Legal move highlighting
 - Check status display
 - Game-over screen
+- Undo and redo controls
+- Save functionality
 - Sound effects
 
 ---
@@ -85,11 +123,11 @@ The project is built around the principles of Object-Oriented Programming.
 All chess pieces inherit from a common `piece` base class:
 
 ```text
-                         piece
-                           |
-        -----------------------------------------
-        |         |        |        |      |      |
-      pawn      rook    knight   bishop  queen  king
+                           piece
+                             |
+          -----------------------------------------
+          |         |        |        |      |      |
+        pawn      rook    knight   bishop  queen  king
 ```
 
 The main piece classes are:
@@ -111,9 +149,11 @@ The project also contains dedicated components for:
 - Game flow
 - Move validation
 - Check and checkmate detection
+- Special move handling
 - Save and load functionality
 - Undo and redo functionality
 - User interaction
+- Theme management
 
 ---
 
@@ -136,6 +176,15 @@ Eclipse Chess/
 |   |-- Fonts/
 |   |-- ChessSounds/
 |   `-- Chess Piece Textures/
+|
+|-- Images/
+|   |-- main-menu.png
+|   |-- theme-selection.png
+|   |-- player-setup.png
+|   |-- move-highlight.png
+|   |-- check.png
+|   |-- checkmate.png
+|   `-- pawn-promotion.png
 |
 |-- Game.cpp
 |-- Game.h
@@ -172,45 +221,21 @@ Eclipse Chess/
 
 ---
 
-## Getting Started
-
-### Requirements
-
-To build and run the project, you will need:
-
-- Visual Studio
-- A C++ compiler
-- Raylib configured with the project
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/MuhammadTalhaAmin-2006/Eclipse-Chess.git
-```
-
-Open the project in Visual Studio, make sure Raylib is configured correctly, then build and run the application.
-
----
-
 ## Key Implementation Challenge
 
 One of the most important challenges was determining whether a move was truly legal.
 
 A piece may be able to move according to its normal movement rules, but the move must also not leave its own king in check.
 
-To handle this, the game temporarily simulates a move, checks the resulting board state, and then restores the original state.
+To handle this, the game temporarily simulates a move, checks the resulting board state, and then restores the original state. This allows the game to prevent illegal moves that would place or leave the player's own king in check.
 
-This allows the game to prevent illegal moves that would place or leave the player's own king in check.
-
-A similar approach is also required when validating certain game actions, ensuring that every action preserves a valid board state.
+The same focus on state consistency was important throughout the project, especially for special moves, undo/redo functionality, and saving/loading games.
 
 ---
 
 ## Game State Management
 
-Game state management is an important part of Eclipse Chess.
+Game state management is a central part of Eclipse Chess.
 
 The project manages information such as:
 
@@ -222,7 +247,7 @@ The project manages information such as:
 - Undo and redo states
 - Saved game data
 
-Each move can affect multiple parts of the game, so maintaining a consistent state was essential for implementing undo/redo functionality and save/load operations correctly.
+A single move can affect multiple parts of the game at once. Maintaining a consistent state was therefore essential for ensuring that gameplay, special moves, undo/redo operations, and save/load functionality all work reliably together.
 
 ---
 
@@ -239,20 +264,12 @@ Building Eclipse Chess strengthened my understanding of:
 - Dynamic memory management
 - Game state management
 - File handling
-- Text file saving and loading
+- Text-file saving and loading
 - Undo and redo logic
 - Complex rule validation
 - Event handling
 - GUI development with Raylib
 - Designing and organizing a larger C++ project
-
----
-
-## Future Improvements
-
-- Improved animations
-- Additional board themes
-- Enhanced visual effects
 
 ---
 
@@ -263,7 +280,5 @@ Building Eclipse Chess strengthened my understanding of:
 Built as a C++ Object-Oriented Programming project.
 
 ---
-
-If you find this project interesting, consider giving it a star.
 
 **Eclipse Chess — Where strategy meets code.**
